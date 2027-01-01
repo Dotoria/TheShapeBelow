@@ -43,7 +43,7 @@ namespace Character
             CurrentHp = MaxHp;
             gameObject.SetActive(true);
 
-            if (null == _stateMachine)
+            if (_stateMachine == null)
                 _stateMachine = new EnemyStateMachine(this, _movement);
             _stateMachine.ChangeState(BattleStateMachineBase.EBattleUnitState.Idle);
         }
@@ -70,7 +70,7 @@ namespace Character
             if (targets.Count > 0)
                 return targets;
 
-            if (null == BattleController.Player || BattleController.Player.IsDead)
+            if (BattleController.Player == null || BattleController.Player.IsDead)
                 return null;
 
             return new[] { BattleController.Player };
@@ -78,7 +78,7 @@ namespace Character
         
         private void Update()
         {
-            if (null == _stateMachine)
+            if (_stateMachine == null)
                 return;
             
             _stateMachine.Update();

@@ -28,7 +28,7 @@ namespace Battle
 
             _target = _unit.FindTarget();
 
-            if (null != _target && _target.Count > 0)
+            if (_target != null && _target.Count > 0)
                 ChangeState(EBattleUnitState.Attack);
         }
 

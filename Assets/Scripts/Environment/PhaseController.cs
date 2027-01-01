@@ -75,7 +75,7 @@ namespace Environment
 
         private Vector3 GetRandomPosition(Transform[] points)
         {
-            if (null == points || points.Length == 0)
+            if (points == null || points.Length == 0)
                 return Vector3.zero;
 
             int index = Random.Range(0, points.Length);

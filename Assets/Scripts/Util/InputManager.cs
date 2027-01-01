@@ -20,7 +20,7 @@ namespace Util
         {
             get
             {
-                if (null == _instance)
+                if (_instance == null)
                 {
                     GameObject go = new GameObject("InputManager");
                     _instance = go.AddComponent<InputManager>();

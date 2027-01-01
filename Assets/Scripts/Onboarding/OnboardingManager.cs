@@ -10,7 +10,7 @@ namespace Onboarding
         
         public static void Initialize(Arrow arrow)
         {
-            if (null == _instance)
+            if (_instance == null)
             {
                 GameObject go = new GameObject("OnboardingManager");
                 _instance = go.AddComponent<OnboardingManager>();

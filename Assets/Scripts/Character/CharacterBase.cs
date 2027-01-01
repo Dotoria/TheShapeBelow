@@ -67,11 +67,11 @@ namespace Character
         private bool GetTarget(Collider other, out IBattleUnit target)
         {
             target = null;
-            if (null == other)
+            if (other == null)
                 return false;
 
             var rb = other.attachedRigidbody;
-            if (null == rb || !rb.TryGetComponent(out target))
+            if (rb == null || !rb.TryGetComponent(out target))
                 return false;
 
             if (gameObject.layer == GameConfig.AllyLayer)

@@ -24,7 +24,7 @@ namespace Onboarding
 
         private void Update()
         {
-            if (null == _start || null == _end)
+            if ( _start == null || _end == null)
                 return;
 
             Vector3 startPos = _start.position;

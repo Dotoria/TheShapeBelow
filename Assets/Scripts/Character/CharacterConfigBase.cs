@@ -23,15 +23,15 @@ namespace Character
             _poolMap = new Dictionary<TType, ObjectPool<TCharacter>>();
             _poolRoot = new GameObject($"{typeof(TCharacter).Name}Pool");
             
-            if (null != parent)
+            if (parent != null)
                 _poolRoot.transform.SetParent(parent);
 
             foreach (var entry in _entries)
             {
-                if (null == entry)
+                if (entry == null)
                     continue;
 
-                if (null == entry.prefab)
+                if (entry.prefab == null)
                 {
                     continue;
                 }
@@ -53,14 +53,14 @@ namespace Character
 
         public TCharacter Spawn(TType characterType, Vector3 position)
         {
-            if (null == _poolMap)
+            if (_poolMap == null)
                 return null;
 
             if (!_poolMap.TryGetValue(characterType, out ObjectPool<TCharacter> pool))
                 return null;
 
             CharacterData<TCharacter, TType> config = Get(characterType);
-            if (null == config)
+            if (config == null)
                 return null;
 
             TCharacter character = pool.Get();
@@ -75,10 +75,10 @@ namespace Character
 
         public void Despawn(TCharacter character, TType characterType)
         {
-            if (null == character)
+            if (character == null)
                 return;
 
-            if (null == _poolMap)
+            if (_poolMap == null)
             {
                 Destroy(character.gameObject);
                 return;
@@ -98,7 +98,7 @@ namespace Character
 
         public CharacterData<TCharacter, TType> Get(TType characterType)
         {
-            if (null == _configMap)
+            if (_configMap == null)
                 BuildConfigMap();
 
             return _configMap.GetValueOrDefault(characterType);
@@ -108,7 +108,7 @@ namespace Character
         {
             _poolMap = null;
 
-            if (null != _poolRoot)
+            if (_poolRoot != null)
             {
                 Destroy(_poolRoot);
                 _poolRoot = null;
@@ -121,7 +121,7 @@ namespace Character
 
             foreach (var entry in _entries)
             {
-                if (null == entry)
+                if (entry == null)
                     continue;
 
                 if (!_configMap.TryAdd(entry.characterType, entry))
