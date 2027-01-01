@@ -23,7 +23,7 @@ namespace Environment
 
         public void Initialize()
         {
-            if (null == _instance)
+            if (_instance == null)
                 _instance = this;
 
             _material = _backgroundRenderer.material;

@@ -42,7 +42,7 @@ namespace Character
 
             _transform.position += (Vector3)_velocity * Time.deltaTime;
 
-            if (_velocity.sqrMagnitude > 0.001f)
+            if (_velocity.sqrMagnitude > MOVEMENT_THRESHOLD)
             {
                 Quaternion targetRotation =
                     Quaternion.LookRotation(Vector3.forward, _velocity.normalized);

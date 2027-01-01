@@ -23,12 +23,12 @@ namespace Battle.AttackObject
             _poolMap = new Dictionary<TType, ObjectPool<TAttackObject>>();
             _poolRoot = new GameObject($"{typeof(TAttackObject).Name}Pool");
 
-            if (null != parent)
+            if (parent != null)
                 _poolRoot.transform.SetParent(parent);
 
             foreach (TData entry in _entries)
             {
-                if (null == entry || null == entry.prefab)
+                if (entry == null || entry.prefab == null)
                     continue;
 
                 if (_poolMap.ContainsKey(entry.attackObjectType))
@@ -46,7 +46,7 @@ namespace Battle.AttackObject
 
         public TAttackObject Spawn(TType type, Vector3 position)
         {
-            if (null == _poolMap)
+            if (_poolMap == null)
                 return null;
 
             if (!_poolMap.TryGetValue(type, out ObjectPool<TAttackObject> pool))
@@ -67,10 +67,10 @@ namespace Battle.AttackObject
 
         public void Despawn(TAttackObject obj, TType type)
         {
-            if (null == obj)
+            if (obj == null)
                 return;
 
-            if (null == _poolMap || !_poolMap.TryGetValue(type, out ObjectPool<TAttackObject> pool))
+            if (_poolMap == null || !_poolMap.TryGetValue(type, out ObjectPool<TAttackObject> pool))
             {
                 Destroy(obj.gameObject);
                 return;
@@ -82,7 +82,7 @@ namespace Battle.AttackObject
 
         public TData Get(TType type)
         {
-            if (null == _configMap)
+            if (_configMap == null)
                 BuildConfigMap();
 
             return _configMap.TryGetValue(type, out TData data)
@@ -94,7 +94,7 @@ namespace Battle.AttackObject
         {
             _poolMap = null;
 
-            if (null != _poolRoot)
+            if (_poolRoot != null)
             {
                 Destroy(_poolRoot);
                 _poolRoot = null;
@@ -107,7 +107,7 @@ namespace Battle.AttackObject
 
             foreach (TData entry in _entries)
             {
-                if (null == entry)
+                if (entry == null)
                     continue;
 
                 if (_configMap.ContainsKey(entry.attackObjectType))

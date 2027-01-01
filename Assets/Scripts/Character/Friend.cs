@@ -46,7 +46,7 @@ namespace Character
             CurrentHp = MaxHp;
             gameObject.SetActive(true);
             
-            if (null == _stateMachine)
+            if (_stateMachine == null)
                 _stateMachine = new FriendStateMachine(this, _movement);
             _stateMachine.ChangeState(BattleStateMachineBase.EBattleUnitState.Idle);
         }
@@ -67,7 +67,7 @@ namespace Character
         
         private void Update()
         {
-            if (null == _stateMachine)
+            if (_stateMachine == null)
                 return;
             
             _stateMachine.Update();

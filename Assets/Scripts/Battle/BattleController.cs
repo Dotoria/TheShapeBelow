@@ -25,7 +25,7 @@ namespace Battle
 
         public void Initialize()
         {
-            if (null == _instance)
+            if (_instance == null)
                 _instance = this;
             
             _player.ApplyConfig(_playerConfig);
@@ -69,7 +69,7 @@ namespace Battle
         {
             Enemy enemy = _enemyConfig.Spawn(enemyType, position);
 
-            if (null == enemy)
+            if (enemy == null)
                 return null;
 
             _activeEnemies.Add(enemy);
@@ -80,7 +80,7 @@ namespace Battle
         {
             Friend friend = _friendConfig.Spawn(friendType, position);
 
-            if (null == friend)
+            if (friend == null)
                 return null;
 
             _activeFriends.Add(friend);
@@ -91,7 +91,7 @@ namespace Battle
         {
             Projectile projectile = _instance._projectileConfig.Spawn(projectileType, position);
 
-            if (null == projectile)
+            if (projectile == null)
                 return null;
 
             return projectile;
@@ -99,7 +99,7 @@ namespace Battle
 
         public void Despawn(Enemy enemy)
         {
-            if (null == enemy)
+            if (enemy == null)
                 return;
 
             _activeEnemies.Remove(enemy);
@@ -108,7 +108,7 @@ namespace Battle
 
         public void Despawn(Friend friend)
         {
-            if (null == friend)
+            if (friend == null)
                 return;
 
             _activeFriends.Remove(friend);

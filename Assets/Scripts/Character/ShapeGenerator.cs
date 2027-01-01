@@ -9,7 +9,7 @@ namespace Character
 
         public static void GenerateShape(MeshFilter meshFilter)
         {
-            if (null == meshFilter)
+            if (meshFilter == null)
                 return;
             
             Vector3 north = new Vector3(0, 0.5f, 0);

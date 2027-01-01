@@ -44,7 +44,7 @@ namespace Battle
             }
 
             _target = _unit.FindTarget();
-            if (null != _target && _target.Count > 0)
+            if (_target != null && _target.Count > 0)
             {
                 var sqrDistance = (_target[0].Position - _unit.Position).sqrMagnitude;
                 if (sqrDistance <= _unit.AttackRange * _unit.AttackRange)
@@ -57,7 +57,7 @@ namespace Battle
             TryMove(InputManager.Delta);
 
             _target = _unit.FindTarget();
-            if (null == _target || _target.Count == 0 || _target[0].IsDead)
+            if (_target == null || _target.Count == 0 || _target[0].IsDead)
             {
                 ChangeState(EBattleUnitState.Idle);
                 return;

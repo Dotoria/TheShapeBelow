@@ -42,7 +42,7 @@ namespace Environment
             _currentPhase = phaseIndex;
 
             PhaseConfig.PhaseData phase = _phaseConfig.GetPhase(phaseIndex);
-            if (null == phase)
+            if (phase == null)
                 return;
 
             SpawnEnemies(phase);

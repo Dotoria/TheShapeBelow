@@ -12,13 +12,13 @@ namespace Battle
         protected override void Idle()
         {
             _target = _unit.FindTarget();
-            if (null != _target)
+            if (_target != null)
                 ChangeState(EBattleUnitState.Move);
         }
 
         protected override void Move()
         {
-            if (null == _target || _target.Count == 0 || _target[0].IsDead)
+            if (_target == null || _target.Count == 0 || _target[0].IsDead)
             {
                 ChangeState(EBattleUnitState.Idle);
                 return;
@@ -35,7 +35,7 @@ namespace Battle
 
         protected override void Attack()
         {
-            if (null == _target || _target.Count == 0 || _target[0].IsDead)
+            if (_target == null || _target.Count == 0 || _target[0].IsDead)
             {
                 ChangeState(EBattleUnitState.Idle);
                 return;
