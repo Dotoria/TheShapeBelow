@@ -7,18 +7,16 @@ namespace UI
     {
         [SerializeField] private GameObject _startUI;
         [SerializeField] private GameObject _endUI;
-        [SerializeField] private JoystickUI _joystickUI;
 
         public void Initialize()
         {
             _startUI.SetActive(true);
             _endUI.SetActive(false);
-            _joystickUI.Initialize();
         }
 
         public void StartGame()
         {
-            InputManager.BlockInput(false);
+            // InputManager.BlockInput(false);
             _startUI.SetActive(false);
         }
     }

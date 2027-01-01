@@ -10,6 +10,7 @@ namespace Core
     {
         [SerializeField] private CameraController _cameraController;
         [SerializeField] private UIController _uiController;
+        [SerializeField] private InputController _inputController;
         [SerializeField] private GameEventListener[] _gameEventListeners;
         [SerializeField] private Arrow _arrowPrefab;
         
@@ -19,6 +20,7 @@ namespace Core
             OnboardingManager.Initialize(_arrowPrefab);
             
             _uiController.Initialize();
+            _inputController.Initialize();
         }
 
         private void OnDisable()
@@ -32,10 +34,10 @@ namespace Core
             {
                 switch (gameEvent)
                 {
-                    case EGameEvent.Start: listener.InvokeEvent(gameEvent); break;
-                    case EGameEvent.Over: listener.InvokeEvent(gameEvent); break;
+                    case EGameEvent.Start:      listener.InvokeEvent(gameEvent); break;
+                    case EGameEvent.Over:       listener.InvokeEvent(gameEvent); break;
                     case EGameEvent.PhaseStart: listener.InvokeEvent(gameEvent); break;
-                    case EGameEvent.PhaseEnd: listener.InvokeEvent(gameEvent); break;
+                    case EGameEvent.PhaseEnd:   listener.InvokeEvent(gameEvent); break;
                 }
             }
         }

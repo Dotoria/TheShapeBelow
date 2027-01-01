@@ -54,11 +54,11 @@ namespace Battle
                 SpawnFriend(Friend.EFriendType.Default, Vector3.zero);
             }
 
-            if (Input.GetKeyDown(KeyCode.A))
+            if (Input.GetKeyDown(KeyCode.Keypad1))
             {
                 OnboardingManager.ShowArrow(_player.transform, _activeEnemies[0].transform);
             }
-            if (Input.GetKeyDown(KeyCode.S))
+            if (Input.GetKeyDown(KeyCode.Keypad2))
             {
                 OnboardingManager.HideArrow();
             }

@@ -20,7 +20,7 @@ namespace Battle
             TryMove(Vector2.zero);
             TryFireProjectile();
             
-            if (InputManager.Delta.sqrMagnitude >= INPUT_THRESHOLD)
+            if (InputController.Delta.sqrMagnitude >= INPUT_THRESHOLD)
             {
                 ChangeState(EBattleUnitState.Move);
                 return;
@@ -34,10 +34,10 @@ namespace Battle
 
         protected override void Move()
         {
-            TryMove(InputManager.Delta);
+            TryMove(InputController.Delta);
             TryFireProjectile();
             
-            if (InputManager.Delta.sqrMagnitude < INPUT_THRESHOLD)
+            if (InputController.Delta.sqrMagnitude < INPUT_THRESHOLD)
             {
                 ChangeState(EBattleUnitState.Idle);
                 return;
@@ -54,7 +54,7 @@ namespace Battle
 
         protected override void Attack()
         {
-            TryMove(InputManager.Delta);
+            TryMove(InputController.Delta);
 
             _target = _unit.FindTarget();
             if (_target == null || _target.Count == 0 || _target[0].IsDead)
