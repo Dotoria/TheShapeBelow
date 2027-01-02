@@ -5,7 +5,7 @@ namespace Character
     public class Movement
     {
         private readonly Transform _transform;
-        private readonly float _moveSpeed;
+        private float _moveSpeed;
         private readonly float _smoothTime;
         private readonly float _turnSpeed;
 
@@ -42,6 +42,21 @@ namespace Character
             _transform.position += (Vector3)_velocity * Time.deltaTime;
         }
 
+        public void MoveTo(Vector3 targetPosition)
+        {
+            Vector2 direction = targetPosition - _transform.position;
+            Vector2 targetVelocity = Vector2.ClampMagnitude(direction / _smoothTime, _moveSpeed);
+
+            _velocity = Vector2.SmoothDamp(
+                _velocity,
+                targetVelocity,
+                ref _currentVelocityRef,
+                _smoothTime
+            );
+
+            _transform.position += (Vector3)_velocity * Time.deltaTime;
+        }
+
         public void Rotate(Vector3 targetPos)
         {
             Vector2 direction = targetPos - _transform.position;
@@ -62,6 +77,11 @@ namespace Character
         {
             _velocity = Vector2.zero;
             _currentVelocityRef = Vector2.zero;
+        }
+
+        internal void SetMoveSpeed(float speed)
+        {
+            _moveSpeed = Mathf.Max(0f, speed);
         }
     }
 }

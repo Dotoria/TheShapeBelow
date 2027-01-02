@@ -43,15 +43,20 @@ namespace Character
         public void OnSpawned()
         {
             CurrentHp = MaxHp;
+            _movement.SetMoveSpeed(MoveSpeed);
+            _movement.Stop();
             gameObject.SetActive(true);
             
             if (_stateMachine == null)
                 _stateMachine = new FriendStateMachine(this, _movement);
             _stateMachine.ChangeState(BattleStateMachineBase.EBattleUnitState.Idle);
+            BattleController.Ally.AddMember(this);
         }
 
         public void OnDespawned()
         {
+            BattleController.Ally.RemoveMember(this);
+            _movement?.Stop();
             gameObject.SetActive(false);
         }
         

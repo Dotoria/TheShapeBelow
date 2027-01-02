@@ -1,51 +1,45 @@
 using UnityEngine;
+using Util;
 
 namespace Character
 {
     public class AllyController
     {
         private const int MAX_MEMBERS = 6;
-        private const float DEFAULT_DISTANCE = 1.5f;
+        private const float DEFAULT_DISTANCE = 2.5f;
+        private const float MOVEMENT_THRESHOLD = 0.001f;
         
         private CharacterBase[] _members = new CharacterBase[MAX_MEMBERS];
         private Vector3[] _targetPositions = new Vector3[MAX_MEMBERS];
+        private Vector3 _center;
+        private Vector3 _lastDirection = Vector3.up;
         
         private int _totalMembers = 0;
 
         public void UpdatePosition()
         {
-            if (_totalMembers == 0)
+            if (_totalMembers == 0 || _members[0] == null)
                 return;
+
+            if (InputController.Delta.sqrMagnitude >= MOVEMENT_THRESHOLD)
+                _lastDirection = InputController.Delta.normalized;
             
-            int targetAngle = 180 - 360 / _totalMembers;
+            Vector3 anchor = _members[0].Position;
+            _targetPositions[0] = anchor;
+            if (_totalMembers == 1)
+            {
+                _center = anchor;
+                return;
+            }
+
+            float radius = DEFAULT_DISTANCE / (2f * Mathf.Sin(Mathf.PI / _totalMembers));
+            Vector3 radial = _lastDirection * radius;
+            _center = anchor - radial;
+
             for (int i = 1; i < _totalMembers; i++)
             {
-                if (_members[i] == null)
-                    return;
-
-                if (_totalMembers < 3)
-                {
-                    _targetPositions[i] = _members[0].Position + Vector3.down * DEFAULT_DISTANCE;
-                    return;
-                }
-
-                Vector3 leftDir = _members[i - 1].Position - _members[i].Position;
-                Vector3 rightDir = _members[(i + 1) % _totalMembers].Position - _members[i].Position;
-                
-                float angle = Vector3.Angle(leftDir, rightDir);
-
-                if (angle > targetAngle)
-                {
-                    _targetPositions[i] = leftDir.sqrMagnitude > rightDir.sqrMagnitude
-                        ? _members[i - 1].Position + leftDir.normalized * DEFAULT_DISTANCE
-                        : _members[(i + 1) % _totalMembers].Position + rightDir.normalized * DEFAULT_DISTANCE;
-                }
-                else
-                {
-                    _targetPositions[i] = leftDir.sqrMagnitude < rightDir.sqrMagnitude
-                        ? _members[i - 1].Position - leftDir.normalized * DEFAULT_DISTANCE
-                        : _members[(i + 1) % _totalMembers].Position - rightDir.normalized * DEFAULT_DISTANCE;
-                }
+                float angle = 360f * i / _totalMembers;
+                _targetPositions[i] = _center + Quaternion.Euler(0f, 0f, angle) * radial;
             }
         }
 
@@ -64,9 +58,12 @@ namespace Character
             if (character == null || idx == 0)
                 return Vector3.zero;
 
-            Vector3 leftPos = _members[idx - 1].Position;
-            Vector3 rightPos = _members[(idx + 1) % _totalMembers].Position;
-            return - (rightPos + leftPos) / 2;
+            Vector3 position = character.Position;
+            Vector3 outward = position - _center;
+            if (outward.sqrMagnitude < MOVEMENT_THRESHOLD)
+                outward = _targetPositions[idx] - _center;
+
+            return position + outward;
         }
 
         public void AddMember(CharacterBase member)

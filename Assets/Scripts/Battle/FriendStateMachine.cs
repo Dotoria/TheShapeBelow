@@ -7,7 +7,6 @@ namespace Battle
     {
         public FriendStateMachine(IBattleUnit unit, Movement movement) : base(unit, movement)
         {
-            BattleController.Ally.AddMember(_unit as CharacterBase);
         }
 
         protected override void Idle()
@@ -16,17 +15,19 @@ namespace Battle
 
             if (_target == null || _target.Count == 0 || _target[0].IsDead)
                 return;
-            
+
             ChangeState(EBattleUnitState.Attack);
         }
 
         protected override void Move()
         {
-            Vector3 targetPosition = BattleController.Ally.GetPosition(_unit as CharacterBase);
-            _movement.Move(targetPosition - _unit.Position);
+            CharacterBase member = _unit as CharacterBase;
             
+            Vector3 targetPosition = BattleController.Ally.GetPosition(member);
+            _movement.MoveTo(targetPosition);
+
             if (_target == null || _target.Count == 0 || _target[0].IsDead)
-                _movement.Rotate(BattleController.Ally.GetDirection(_unit as CharacterBase));
+                _movement.Rotate(BattleController.Ally.GetDirection(member));
             else
                 _movement.Rotate(_target[0].Position);
         }
