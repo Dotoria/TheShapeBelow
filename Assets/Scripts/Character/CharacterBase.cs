@@ -23,6 +23,7 @@ namespace Character
         private MaterialPropertyBlock _propertyBlock;
         private List<IBattleUnit> _targetsInRange = new List<IBattleUnit>();
         public Vector3 Position => transform.position;
+        public Vector3 Direction => transform.rotation.eulerAngles;
         
         private const string COLOR_PROPERTY = "_MainColor";
         private const string CORRUPTION_PROPERTY = "_Corruption";

@@ -9,6 +9,7 @@ namespace Battle
     public class BattleController : MonoBehaviour
     {
         private static BattleController _instance;
+        public static AllyController Ally = new AllyController();
         public static IBattleUnit Player => _instance._player;
         public static IReadOnlyList<Enemy> Enemies => _instance._activeEnemies;
         public static IReadOnlyList<Friend> Friends => _instance._activeFriends;
@@ -30,6 +31,7 @@ namespace Battle
             
             _player.ApplyConfig(_playerConfig);
             _player.Initialize();
+            
             _enemyConfig.InitializePools(transform);
             _friendConfig.InitializePools(transform);
             _projectileConfig.InitializePools(transform);
@@ -41,9 +43,14 @@ namespace Battle
             _friendConfig.ClearRuntimePools();
         }
 
-#if UNITY_EDITOR
         private void Update()
         {
+            if (_instance == null)
+                return;
+            
+            Ally.UpdatePosition();
+            
+#if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 SpawnEnemy(Enemy.EEnemyType.Default, Vector3.zero);
@@ -62,8 +69,8 @@ namespace Battle
             {
                 OnboardingManager.HideArrow();
             }
-        }
 #endif
+        }
 
         public Enemy SpawnEnemy(Enemy.EEnemyType enemyType, Vector3 position)
         {

@@ -13,49 +13,70 @@ namespace Battle
         
         public PlayerStateMachine(IBattleUnit unit, Movement movement) : base(unit, movement)
         {
+            BattleController.Ally.AddMember(_unit as CharacterBase);
         }
 
         protected override void Idle()
         {
-            TryMove(Vector2.zero);
             TryFireProjectile();
-            
-            if (InputController.Delta.sqrMagnitude >= INPUT_THRESHOLD)
-            {
-                ChangeState(EBattleUnitState.Move);
-                return;
-            }
 
             _target = _unit.FindTarget();
 
-            if (_target != null && _target.Count > 0)
+            if (_target == null || _target.Count == 0 || _target[0].IsDead)
+                return;
+
+            var sqrDistance = (_target[0].Position - _unit.Position).sqrMagnitude;
+            if (sqrDistance <= _unit.AttackRange * _unit.AttackRange)
                 ChangeState(EBattleUnitState.Attack);
         }
 
         protected override void Move()
         {
-            TryMove(InputController.Delta);
             TryFireProjectile();
+
+            Camera cam = CameraController.MainCamera;
+            Vector3 screenPos = InputController.Point;
+            screenPos.z = cam.WorldToScreenPoint(_unit.Position).z;
+
+            Vector3 worldPos = cam.ScreenToWorldPoint(screenPos);
+            _movement.Rotate(worldPos);
             
-            if (InputController.Delta.sqrMagnitude < INPUT_THRESHOLD)
+            bool hasInput = InputController.Delta.sqrMagnitude >= INPUT_THRESHOLD;
+            bool isMoving = _movement.IsMoving;
+            
+            if (!hasInput && !isMoving)
             {
-                ChangeState(EBattleUnitState.Idle);
+                _movement.Move(Vector2.zero);
+                MapController.MoveBackgroundStatic(Vector2.zero, false);
                 return;
             }
 
-            _target = _unit.FindTarget();
-            if (_target != null && _target.Count > 0)
+            Vector2 inputDirection = hasInput
+                ? InputController.Delta.normalized
+                : Vector2.zero;
+
+            Vector2 allowedDirection = inputDirection;
+            bool isBlockedByBoundary = false;
+
+            if (hasInput)
             {
-                var sqrDistance = (_target[0].Position - _unit.Position).sqrMagnitude;
-                if (sqrDistance <= _unit.AttackRange * _unit.AttackRange)
-                    ChangeState(EBattleUnitState.Attack);
+                allowedDirection = MapController.GetAllowedMoveDirection(
+                    _unit.Position,
+                    inputDirection,
+                    out isBlockedByBoundary
+                );
             }
+
+            _movement.Move(allowedDirection);
+            
+            MapController.MoveBackgroundStatic(
+                inputDirection,
+                isBlockedByBoundary
+            );
         }
 
         protected override void Attack()
         {
-            TryMove(InputController.Delta);
-
             _target = _unit.FindTarget();
             if (_target == null || _target.Count == 0 || _target[0].IsDead)
             {
@@ -79,41 +100,6 @@ namespace Battle
         protected override void Dead()
         {
             _movement.Stop();
-        }
-
-        private void TryMove(Vector2 input)
-        {
-            bool hasInput = input.sqrMagnitude >= INPUT_THRESHOLD;
-            bool isMoving = _movement.IsMoving;
-
-            if (!hasInput && !isMoving)
-            {
-                _movement.Move(Vector2.zero);
-                MapController.MoveBackgroundStatic(Vector2.zero, false);
-                return;
-            }
-
-            Vector2 inputDirection = hasInput
-                ? input.normalized
-                : Vector2.zero;
-
-            Vector2 allowedDirection = inputDirection;
-            bool isBlockedByBoundary = false;
-
-            if (hasInput)
-            {
-                allowedDirection = MapController.GetAllowedMoveDirection(
-                    _unit.Position,
-                    inputDirection,
-                    out isBlockedByBoundary
-                );
-            }
-
-            _movement.Move(allowedDirection);
-            MapController.MoveBackgroundStatic(
-                inputDirection,
-                isBlockedByBoundary
-            );
         }
         
         private void TryAttack(IBattleUnit target)

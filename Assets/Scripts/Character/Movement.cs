@@ -14,7 +14,6 @@ namespace Character
         
         private const float MOVEMENT_THRESHOLD = 0.001f;
         
-        public Vector2 Velocity => _velocity;
         public bool IsMoving => _velocity.sqrMagnitude > MOVEMENT_THRESHOLD;
 
         public Movement(Transform transform, float moveSpeed, float smoothTime, float turnSpeed)
@@ -41,18 +40,22 @@ namespace Character
             );
 
             _transform.position += (Vector3)_velocity * Time.deltaTime;
+        }
 
-            if (_velocity.sqrMagnitude > MOVEMENT_THRESHOLD)
-            {
-                Quaternion targetRotation =
-                    Quaternion.LookRotation(Vector3.forward, _velocity.normalized);
+        public void Rotate(Vector3 targetPos)
+        {
+            Vector2 direction = targetPos - _transform.position;
+            if (direction.sqrMagnitude <= MOVEMENT_THRESHOLD)
+                return;
 
-                _transform.rotation = Quaternion.Lerp(
-                    _transform.rotation,
-                    targetRotation,
-                    _turnSpeed * Time.deltaTime
-                );
-            }
+            Quaternion targetRotation =
+                Quaternion.LookRotation(Vector3.forward, direction.normalized);
+
+            _transform.rotation = Quaternion.Lerp(
+                _transform.rotation,
+                targetRotation,
+                _turnSpeed * Time.deltaTime
+            );
         }
         
         public void Stop()

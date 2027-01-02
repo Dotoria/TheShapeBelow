@@ -13,20 +13,14 @@ namespace Battle
         {
             _target = _unit.FindTarget();
 
-            if (_target == null || _target.Count == 0)
+            if (_target == null || _target.Count == 0 ||  _target[0].IsDead)
                 return;
 
-            ChangeState(EBattleUnitState.Move);
+            ChangeState(EBattleUnitState.Attack);
         }
 
         protected override void Move()
         {
-            if (_target == null || _target.Count == 0 || _target[0].IsDead)
-            {
-                ChangeState(EBattleUnitState.Idle);
-                return;
-            }
-
             IBattleUnit target = _target[0];
 
             Vector3 direction = target.Position - _unit.Position;
@@ -51,7 +45,7 @@ namespace Battle
             float sqrDistance = (target.Position - _unit.Position).sqrMagnitude;
             if (sqrDistance > _unit.AttackRange * _unit.AttackRange)
             {
-                ChangeState(EBattleUnitState.Move);
+                ChangeState(EBattleUnitState.Idle);
                 return;
             }
 

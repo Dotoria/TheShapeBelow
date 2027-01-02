@@ -42,7 +42,6 @@ namespace Character
 
         public void OnSpawned()
         {
-            Initialize();
             CurrentHp = MaxHp;
             gameObject.SetActive(true);
             
@@ -62,6 +61,7 @@ namespace Character
         
         public void TakeDamage(float damage)
         {
+            damage = CurrentHp < damage ? CurrentHp : damage;
             CurrentHp -= damage;
         }
         

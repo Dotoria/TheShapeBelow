@@ -51,6 +51,7 @@ namespace Character
         
         public void TakeDamage(float damage)
         {
+            damage = CurrentHp < damage ? CurrentHp : damage;
             CurrentHp -= damage;
         }
 

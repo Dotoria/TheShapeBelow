@@ -65,11 +65,13 @@ namespace Character
 
             TCharacter character = pool.Get();
             character.transform.position = position;
+            
+            character.Initialize();
+            ApplyConfig(character, config);
 
             if (character is IPoolable poolable)
                 poolable.OnSpawned();
             
-            ApplyConfig(character, config);
             return character;
         }
 

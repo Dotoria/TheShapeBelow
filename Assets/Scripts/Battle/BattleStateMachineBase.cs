@@ -8,10 +8,9 @@ namespace Battle
     {
         public enum EBattleUnitState
         {
+            None,
             Idle,
-            Move,
             Attack,
-            Dead
         }
         
         protected readonly IBattleUnit _unit;
@@ -33,24 +32,24 @@ namespace Battle
 
         public void Update()
         {
+            if (_unit.IsDead)
+            {
+                Dead();
+                return;
+            }
+
             switch (_currentState)
             {
                 case EBattleUnitState.Idle:
                     Idle();
                     break;
 
-                case EBattleUnitState.Move:
-                    Move();
-                    break;
-
                 case EBattleUnitState.Attack:
                     Attack();
                     break;
-
-                case EBattleUnitState.Dead:
-                    Dead();
-                    break;
             }
+
+            Move();
         }
 
         protected abstract void Idle();

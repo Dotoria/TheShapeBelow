@@ -18,7 +18,8 @@ namespace Core
         {
             GameEventInvoker.OnEventInvoked += HandleEvent;
             OnboardingManager.Initialize(_arrowPrefab);
-            
+
+            _cameraController.Initialize();
             _uiController.Initialize();
             _inputController.Initialize();
         }
